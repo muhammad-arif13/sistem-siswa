@@ -1,0 +1,296 @@
+/* ============================================================
+   🌙 Apple-like Minimal UI — Global Theme System
+   Berlaku untuk seluruh halaman (Guru, Siswa, Mapel, Dashboard)
+   Dibuat khusus untuk project kamu
+   ============================================================ */
+
+/* =======================
+   COLOR VARIABLES
+   ======================= */
+:root {
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --muted: #7b8190;
+    --text: #0f1724;
+    --accent: #0b5cff;
+    --accent2: #6b4bff;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --soft-shadow: 0 6px 20px rgba(19, 24, 32, 0.06);
+    --border: rgba(99, 104, 122, 0.10);
+    --border-light: rgba(99, 104, 122, 0.06);
+    --hover: rgba(11, 92, 255, 0.06);
+}
+
+/* =======================
+   DARK MODE VARIABLES
+   ======================= */
+body.dark {
+    --bg: #0b0f14;
+    --card: #0f1419;
+    --muted: #9aa3b2;
+    --text: #e6eef8;
+    --accent: #6fa8ff;
+    --accent2: #8e71ff;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-light: rgba(255, 255, 255, 0.05);
+    --hover: rgba(255, 255, 255, 0.08);
+    --soft-shadow: 0 8px 28px rgba(2, 6, 12, 0.6);
+}
+
+/* =======================
+   GLOBAL LAYOUT
+   ======================= */
+html, body { height: 100%; }
+
+body {
+    background: linear-gradient(180deg, var(--bg), #eef3fb);
+    color: var(--text);
+    font-family: Inter, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto;
+    transition: background .35s ease, color .35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-wrapper { flex: 1; }
+
+/* =======================
+   CARD
+   ======================= */
+.card-apple {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--soft-shadow);
+    padding: 20px;
+    margin-bottom: 24px;
+    transition: background .3s, border .3s;
+}
+
+/* =======================
+   PAGE HEADER
+   ======================= */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--text);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =======================
+   INPUT SEARCH
+   ======================= */
+.input-search {
+    min-width: 260px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background: transparent;
+    color: var(--text);
+    transition: .25s;
+}
+
+.input-search:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 6px 18px rgba(11, 92, 255, 0.12);
+}
+
+/* =======================
+   THEME TOGGLE
+   ======================= */
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    font-size: 18px;
+    transition: .25s;
+}
+
+.btn-circle:hover {
+    box-shadow: 0 6px 18px rgba(11, 92, 255, 0.14);
+}
+
+/* =======================
+   ADD BUTTON
+   ======================= */
+.btn-add {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(11, 92, 255, 0.18);
+    transition: .2s;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+}
+
+/* =======================
+   TABLE
+   ======================= */
+.table-wrap {
+    overflow: auto;
+    border-radius: var(--radius-sm);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.table thead th {
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text);
+    transition: .2s;
+}
+
+.table tbody tr:hover {
+    background: var(--hover);
+    transform: translateY(-2px);
+}
+
+/* FIX TEXT HILANG DI DARK MODE */
+body.dark .table tbody td { color: #fff !important; }
+body.dark .table thead th { color: #dce3ff !important; }
+
+/* =======================
+   ACTION BUTTONS
+   ======================= */
+.action-btn {
+    padding: 6px 8px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.action-btn:hover {
+    background: var(--hover);
+}
+
+/* =======================
+   PAGINATION
+   ======================= */
+.pagination {
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.page-link {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background: transparent;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.page-link:hover {
+    background: var(--hover);
+}
+
+.page-link.active {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(11, 92, 255, 0.26);
+}
+
+/* =======================
+   MODAL
+   ======================= */
+.modal-content {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+/* FIX INPUT MODAL */
+.modal .form-control,
+.modal textarea {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+}
+
+body.dark .modal .form-control,
+body.dark .modal textarea {
+    background: #161a22 !important;
+    color: #fff !important;
+}
+
+/* =======================
+   RIPPLE EFFECT
+   ======================= */
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, .45);
+    border-radius: 50%;
+    transform: scale(1);
+    opacity: 0;
+    pointer-events: none;
+    transition: .45s;
+}
+
+button:active::after {
+    opacity: 1;
+    transform: scale(20);
+}
+
+/* =======================
+   RESPONSIVE
+   ======================= */
+@media (max-width: 768px) {
+    .input-search { min-width: 140px; }
+    .page-header { flex-direction: column; align-items: start; gap: 10px; }
+}
